@@ -5,6 +5,10 @@ import App from "./App";
 import "./fonts.css";
 import "./styles.css";
 
+if ("scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
+}
+
 ReactDOM
   .createRoot(document.getElementById("root"))
   .render(

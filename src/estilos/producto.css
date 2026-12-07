@@ -84,3 +84,19 @@
       }
       .producto-img-wrap img { height: 300px; }
     }
+    /* Tema navideño */
+    .producto-hero--navidad { background: #e6eedc; }
+    .producto-hero--navidad .producto-img-wrap { box-shadow: 0 12px 48px rgba(47,74,42,.22); }
+    .producto-hero--navidad .producto-tag { color: #cd0b11; }
+    .producto-hero--navidad .producto-tag::before { background: #cd0b11; }
+    .producto-hero--navidad .producto-nombre { font-family: 'EB Garamond', serif; color: #2f4a2a; }
+    .producto-hero--navidad .producto-precio { color: #2f4a2a; }
+    .producto-hero--navidad .producto-desc { color: #4f6b43; }
+    .producto-hero--navidad .producto-aclaracion { color: #2f4a2a; }
+    .producto-hero--navidad .producto-aclaracion strong { color: #9b2226; }
+    .producto-hero--navidad .producto-divider { background: linear-gradient(90deg, #9b2226, transparent); }
+    .producto-hero--navidad .btn { background: #2f4a2a; box-shadow: 0 6px 20px rgba(47,74,42,.3); }
+    .producto-hero--navidad .btn-volver { color: #4f6b43; }
+    .producto-hero--navidad .btn-volver:hover,
+    .producto-hero--navidad .btn-volver:focus-visible { color: #2f4a2a; }
+    .producto-hero--navidad .btn:hover { background: #22371e; box-shadow: 0 10px 28px rgba(47,74,42,.4); }

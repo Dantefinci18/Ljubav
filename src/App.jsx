@@ -36,6 +36,11 @@ function App(){
           element={<Producto tag="ESPECIAL DÍA DEL NIÑO" backLink="/#dia-del-ninio"/>}
         />
 
+        <Route
+          path="/navidad-con-ljubav/:id"
+          element={<Producto tag="Navidad con Ljubav" backLink="/#navidad" tema="navidad"/>}
+        />
+
         <Route path="/admin" element={<Admin/>}/>
 
       </Routes>

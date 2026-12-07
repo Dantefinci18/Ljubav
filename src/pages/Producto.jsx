@@ -1,19 +1,21 @@
 import { useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { productos } from "../data/productos";
 import { productosDiaDelNinio } from "../data/productosDiaDelNinio";
+import { productosNavidad } from "../data/productosNavidad";
 import '../estilos/producto.css'
 import WhatsAppButton from "../components/WhatsAppButton";
 
-function Producto({tag, backLink}) {
+function Producto({tag, backLink, tema}) {
   const { id } = useParams();
+  const navigate = useNavigate();
 
-  const producto = [...productos, ...productosDiaDelNinio].find(
+  const producto = [...productos, ...productosDiaDelNinio, ...productosNavidad].find(
     p => p.id === id
   );
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
 
     document.title = `${producto.nombre} · Ljubav`;
 
@@ -35,6 +37,13 @@ function Producto({tag, backLink}) {
     };
 }, [producto]);
 
+  const volver = (e) => {
+    if (window.history.state?.idx > 0) {
+      e.preventDefault();
+      navigate(-1);
+    }
+  };
+
   const mensajeProducto = producto.tipo ? `${producto.tipo}: ${producto.nombre}\n`: `${producto.nombre}\n`;
   
   const mensaje = encodeURIComponent(
@@ -46,7 +55,7 @@ function Producto({tag, backLink}) {
   );
 
   return (
-    <div className="producto-hero">
+    <div className={tema ? `producto-hero producto-hero--${tema}` : "producto-hero"}>
       <div className="producto-grid">
         <div className="producto-img-wrap">
             <img src={producto.rutaImagen} alt={producto.nombre} />
@@ -65,14 +74,18 @@ function Producto({tag, backLink}) {
           </div>
 
           <div className="producto-divider"/>
-            <p className="producto-desc">
+            <p className={producto.descripcionExtra ? "producto-desc texto-multilinea" : "producto-desc"}>
               {producto.descripcion}
             </p>
+            {
+              producto.descripcionExtra &&
+                <p className="producto-desc texto-multilinea">{producto.descripcionExtra}</p>
+            }
           <div className="producto-divider"></div>
             
             {
               producto.aclaracion && 
-                <div className="producto-aclaracion"><strong>IMPORTANTE:</strong> {producto.aclaracion}</div>
+                <div className={producto.descripcionExtra ? "producto-aclaracion texto-multilinea" : "producto-aclaracion"}><strong>IMPORTANTE:</strong> {producto.aclaracion}</div>
             }
 
           <div className="producto-acciones">
@@ -82,10 +95,10 @@ function Producto({tag, backLink}) {
             Encargar Ahora 
           </a>
 
-          <a href={backLink} className="btn-volver">
+          <Link to={backLink} onClick={volver} className="btn-volver">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Volver
-          </a>
+          </Link>
         </div>
       </div>
     </div>
