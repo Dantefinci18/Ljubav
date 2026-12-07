@@ -1,14 +1,17 @@
-import { useEffect } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { productos } from "../data/productos";
 import { productosDiaDelNinio } from "../data/productosDiaDelNinio";
 import { productosNavidad } from "../data/productosNavidad";
 import '../estilos/producto.css'
 import WhatsAppButton from "../components/WhatsAppButton";
+import { aplicarHead, headDeRuta, secciones, urlCanonica } from "../seo/seo";
 
 function Producto({tag, backLink, tema}) {
   const { id } = useParams();
   const navigate = useNavigate();
+  const prefijo = useLocation().pathname.split("/")[1];
+  const visor = useRef(null);
 
   const producto = [...productos, ...productosDiaDelNinio, ...productosNavidad].find(
     p => p.id === id
@@ -17,25 +20,9 @@ function Producto({tag, backLink, tema}) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
 
-    document.title = `${producto.nombre} · Ljubav`;
-
-    const meta = document.querySelector('meta[name="description"]');
-
-    if (meta) {
-        meta.setAttribute("content", producto.metaDescripcion);
-    }
-
-    return () => {
-        document.title = "Ljubav | Pastelería Artesanal en Núñez, Tortas y Regalos";
-
-        if (meta) {
-            meta.setAttribute(
-                "content",
-                "Ljubav — Pastelería artesanal de autor en Núñez. Pedidos con 48hs de anticipación y retiro en local."
-            );
-        }
-    };
-}, [producto]);
+    const seccion = secciones().find(sec => sec.prefijo === prefijo) ?? secciones().at(-1);
+    aplicarHead(headDeRuta({ producto, seccion, canonical: urlCanonica(producto, prefijo) }));
+  }, [producto, prefijo]);
 
   const volver = (e) => {
     if (window.history.state?.idx > 0) {
@@ -58,8 +45,29 @@ function Producto({tag, backLink, tema}) {
     <div className={tema ? `producto-hero producto-hero--${tema}` : "producto-hero"}>
       <div className="producto-grid">
         <div className="producto-img-wrap">
+          <button
+            type="button"
+            className="producto-img-boton"
+            onClick={() => visor.current?.showModal()}
+            aria-label={`Ver imagen completa de ${producto.nombre}`}
+          >
             <img src={producto.rutaImagen} alt={producto.nombre} />
+            <span className="producto-img-lupa" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>
+            </span>
+          </button>
         </div>
+        <dialog
+          ref={visor}
+          className="producto-visor"
+          aria-label={`Imagen completa de ${producto.nombre}`}
+          onClick={() => visor.current?.close()}
+        >
+          <button type="button" className="producto-visor-cerrar" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <img src={producto.rutaImagen} alt={producto.nombre} />
+        </dialog>
         <div className="producto-info">
           <div className="producto-tag">
             {tag}

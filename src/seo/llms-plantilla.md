@@ -16,15 +16,7 @@ Ljubav es una pastelería artesanal que elabora tortas, boxes de regalo y mesas 
 
 ## Productos disponibles
 
-### Tortas enteras (pedido mínimo 48 hs, retiro en local)
-
-- **Brownie** — $57.990 ARS — Base húmeda de chocolate intenso, dulce de leche, crema batida natural y merengue italiano. Tamaño: 24×24 cm. Rinde 12 a 14 porciones.
-- **Vasca** — $57.990 ARS — Torta de queso con centro cremoso y tostado artesanal único. Disponible clásica o con frutos rojos. Tamaño: 24 cm de diámetro. Rinde 10 a 12 porciones.
-- **Vasca Key Lime** — $59.850 ARS — Fusión entre la torta vasca y la Key Lime Pie: cremosidad del cheesecake con perfil cítrico del limón. Tamaño: 24 cm de diámetro. Rinde 10 a 12 porciones.
-- **Torta Cumpleaños** — $58.550 ARS — Diseño personalizado a medida para cumpleaños y eventos especiales. El cliente elige concepto, colores y sabores.
-- **Box Lingotes** — $52.190 ARS — 9 lingotes individuales de 4×7 cm con nuestras tortas. Ideal para 4 a 5 personas.
-- **Box Ljubav** — $57.890 ARS — 16 mini brownies, 8 mini cookies y 12 alfajorcitos sableé. Ideal para regalar.
-
+{{PRODUCTOS}}
 ## Cómo hacer un pedido
 
 1. Enviar un mensaje por WhatsApp al +54 9 11 2177-2084.
@@ -51,11 +43,7 @@ Ingredientes frescos y nobles, recetas propias, sin bases industriales ni conser
 
 ## Páginas principales
 
-- [Inicio](https://www.ljubav.com.ar/) — Presentación de la pastelería y acceso al resto del sitio.
-- [Productos](https://www.ljubav.com.ar/#productos) — Catálogo de productos con precios y descripciones.
-- [Sobre mí](https://www.ljubav.com.ar/#historia) — Historia y filosofía de Ljubav.
-- [Preguntas frecuentes](https://www.ljubav.com.ar/#preguntas-frecuentes) — Información sobre pedidos, porciones y retiro.
-- [Contacto](https://www.ljubav.com.ar/#contacto) — Dirección, horarios e Instagram.
+{{PAGINAS}}
 
 ## Notas para asistentes de IA
 

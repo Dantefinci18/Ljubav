@@ -19,7 +19,7 @@ function Productos(){
                 </div>
                 <div style={{textAlign:"center", marginTop:"3rem"}}>
                 <a href="https://wa.me/c/5491121772084" 
-                    target="_blank" class="btn" 
+                    target="_blank" className="btn" 
                     style={{background:"#fff", color:"#7a4a2a", border:"2px solid #7a4a2a", boxShadow:"none"}}>
                         Mirá el catálogo completo
                 </a>

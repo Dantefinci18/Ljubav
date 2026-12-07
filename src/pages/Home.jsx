@@ -1,6 +1,8 @@
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { tomarScrollHome } from "../utils/scrollHome";
+import { NAVIDAD_ACTIVA } from "../data/temporada";
+import { aplicarHead, headDeRuta, rutaPorPath } from "../seo/seo";
 import Hero from "../components/Hero";
 import Contacto from "../components/Contacto";
 import Historia from "../components/Historia";
@@ -26,10 +28,14 @@ function Home(){
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
+    useEffect(() => {
+        aplicarHead(headDeRuta(rutaPorPath("/")));
+    }, []);
+
     return (
         <>
             <Hero />
-            <Navidad />
+            {NAVIDAD_ACTIVA && <Navidad />}
             <Productos />
             <Historia />
             <Contacto />

@@ -1,24 +1,4 @@
-#navidad {
-  /* cada corona se centra en su esquina, asi solo se ve un cuarto */
-  --corona-tam: 260px;
-  --corona-margen: calc(var(--corona-tam) / -2);
-  background-color: #a0ae90;
-  background-image:
-    url('/imagenes/corona_sup_izq.svg'),
-    url('/imagenes/corona_sup_der.svg'),
-    url('/imagenes/corona_inf_izq.svg'),
-    url('/imagenes/corona_inf_der.svg');
-  background-repeat: no-repeat;
-  background-size: var(--corona-tam);
-  background-position:
-    left var(--corona-margen) top var(--corona-margen),
-    right var(--corona-margen) top var(--corona-margen),
-    left var(--corona-margen) bottom var(--corona-margen),
-    right var(--corona-margen) bottom var(--corona-margen);
-}
-@media (max-width: 700px) {
-  #navidad { --corona-tam: 150px; }
-}
+#navidad { background-color: #a0ae90; }
 #navidad .section-tag { color: #cd0b11; }
 #navidad .section-title { font-family: 'EB Garamond', serif; color: #2f4a2a; }
 #navidad .product-card { background: #e6eedc; }
