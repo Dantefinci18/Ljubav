@@ -124,6 +124,29 @@ function productoJsonLd(producto, seccion, canonical) {
   };
 }
 
+// Catálogo del negocio, una sub-lista por sección. Va dentro del Bakery y no como
+// ItemList suelto: Google toma los ItemList sueltos como carrusel y marca error.
+function catalogo() {
+  return {
+    "@type": "OfferCatalog",
+    name: "Pastelería Ljubav",
+    itemListElement: secciones().map((seccion) => ({
+      "@type": "OfferCatalog",
+      "@id": `${SITIO}/#${seccion.id}`,
+      name: seccion.nombre,
+      description: seccion.resumen,
+      itemListElement: seccion.productos.map((producto) => ({
+        "@type": "Offer",
+        price: producto._precio,
+        priceCurrency: "ARS",
+        availability: seccion.disponibilidad,
+        url: urlCanonica(producto, seccion.prefijo),
+        itemOffered: { "@type": "Product", name: producto.nombre, image: `${SITIO}${producto.rutaImagen}` },
+      })),
+    })),
+  };
+}
+
 export function headDeRuta(ruta) {
   if (!ruta.producto) {
     return {
@@ -132,7 +155,7 @@ export function headDeRuta(ruta) {
       canonical: ruta.canonical,
       imagen: IMAGEN_PORTADA,
       jsonLd: [
-        NEGOCIO,
+        { ...NEGOCIO, hasOfferCatalog: catalogo() },
         {
           "@context": "https://schema.org",
           "@type": "WebPage",
@@ -144,19 +167,6 @@ export function headDeRuta(ruta) {
           publisher: { "@id": ORGANIZACION_ID },
           about: { "@id": ORGANIZACION_ID },
         },
-        ...secciones().map((seccion) => ({
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          "@id": `${SITIO}/#${seccion.id}`,
-          name: seccion.nombre,
-          description: seccion.resumen,
-          itemListElement: seccion.productos.map((producto, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name: producto.nombre,
-            url: urlCanonica(producto, seccion.prefijo),
-          })),
-        })),
       ],
     };
   }

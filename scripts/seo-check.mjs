@@ -100,6 +100,7 @@ async function revisarPagina(ruta, titulos) {
     }
   }
   if (ruta !== "/" && !tipos.includes("Product")) error(ruta, "página de producto sin Product en los datos estructurados");
+  if (tipos.includes("ItemList")) error(ruta, "ItemList suelto: Google lo toma como carrusel y marca error (usar hasOfferCatalog dentro del Bakery)");
 
   // Las dos copias de cada página (ruta.html y ruta/index.html) tienen que ser iguales
   if (!remoto && ruta !== "/") {
