@@ -100,7 +100,8 @@ async function revisarPagina(ruta, titulos) {
     }
   }
   if (ruta !== "/" && !tipos.includes("Product")) error(ruta, "página de producto sin Product en los datos estructurados");
-  if (tipos.includes("ItemList")) error(ruta, "ItemList suelto: Google lo toma como carrusel y marca error (usar hasOfferCatalog dentro del Bakery)");
+  if (tipos.includes("ItemList")) error(ruta, "ItemList suelto: Google lo toma como carrusel y marca error (usar hasMenu dentro del Bakery)");
+  if (ruta === "/" && bloques.some((b) => /"@type":\s*"Product"/.test(b))) error(ruta, "tiene Product en el inicio: Google les pide offers y los quiere solo en la página de cada producto");
 
   // Las dos copias de cada página (ruta.html y ruta/index.html) tienen que ser iguales
   if (!remoto && ruta !== "/") {
