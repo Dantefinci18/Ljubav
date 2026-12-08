@@ -1,28 +1,24 @@
-import { useEffect, useRef } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { productos } from "../data/productos";
-import { productosDiaDelNinio } from "../data/productosDiaDelNinio";
-import { productosNavidad } from "../data/productosNavidad";
+import { useEffect, useMemo, useRef } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import '../estilos/producto.css'
 import WhatsAppButton from "../components/WhatsAppButton";
-import { aplicarHead, headDeRuta, secciones, urlCanonica } from "../seo/seo";
+import { aplicarHead, destinoRedireccion, headDeRuta, rutaPorPath } from "../seo/seo";
 
 function Producto({tag, backLink, tema}) {
-  const { id } = useParams();
   const navigate = useNavigate();
-  const prefijo = useLocation().pathname.split("/")[1];
+  const { pathname } = useLocation();
   const visor = useRef(null);
 
-  const producto = [...productos, ...productosDiaDelNinio, ...productosNavidad].find(
-    p => p.id === id
-  );
+  // Solo se muestran productos de secciones activas: los de una temporada apagada
+  // (o direcciones que no existen) redirigen y no se pueden ver ni encargar.
+  const ruta = useMemo(() => rutaPorPath(pathname.replace(/\/$/, "")), [pathname]);
+  const producto = ruta?.producto;
 
   useEffect(() => {
+    if (!ruta) return;
     window.scrollTo({ top: 0, behavior: "instant" });
-
-    const seccion = secciones().find(sec => sec.prefijo === prefijo) ?? secciones().at(-1);
-    aplicarHead(headDeRuta({ producto, seccion, canonical: urlCanonica(producto, prefijo) }));
-  }, [producto, prefijo]);
+    aplicarHead(headDeRuta(ruta));
+  }, [ruta]);
 
   const volver = (e) => {
     if (window.history.state?.idx > 0) {
@@ -30,6 +26,8 @@ function Producto({tag, backLink, tema}) {
       navigate(-1);
     }
   };
+
+  if (!ruta) return <Navigate to={destinoRedireccion(pathname)} replace />;
 
   const mensajeProducto = producto.tipo ? `${producto.tipo}: ${producto.nombre}\n`: `${producto.nombre}\n`;
   

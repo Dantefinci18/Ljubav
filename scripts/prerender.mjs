@@ -56,4 +56,8 @@ if (noIndexar) {
 await escribir("llms.txt", servidor.generarLlmsTxt());
 await escribir(".well-known/ard.json", servidor.generarArd());
 
+// Temporadas apagadas: sus direcciones viejas redirigen en vez de mostrar el producto.
+const redirecciones = servidor.generarRedirects();
+if (redirecciones) await escribir("_redirects", redirecciones);
+
 await fs.rm(distSsr, { recursive: true, force: true });

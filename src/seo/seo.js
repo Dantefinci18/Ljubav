@@ -3,6 +3,7 @@
 // página, sitemap.xml, llms.txt y .well-known/ard.json.
 import { productos } from "../data/productos";
 import { productosNavidad, ACLARACION_NAVIDAD } from "../data/productosNavidad";
+import { productosDiaDelNinio } from "../data/productosDiaDelNinio";
 import { NAVIDAD_ACTIVA } from "../data/temporada";
 
 export const SITIO = "https://www.ljubav.com.ar";
@@ -102,6 +103,41 @@ export function rutas() {
 
 export function rutaPorPath(path) {
   return rutas().find((r) => r.path === path);
+}
+
+// Secciones de temporada. Cuando están apagadas (no aparecen en secciones()), sus
+// páginas no se generan y quien entre a una dirección vieja va al inicio, o a la
+// página clásica si el producto también está en Nuestra pastelería.
+const TEMPORADAS = [
+  { prefijo: "navidad-con-ljubav", productos: productosNavidad },
+  { prefijo: "especial-dia-del-ninio", productos: productosDiaDelNinio },
+];
+
+const temporadasApagadas = () => {
+  const activas = new Set(secciones().map((s) => s.prefijo));
+  return TEMPORADAS.filter((t) => !activas.has(t.prefijo));
+};
+
+// A dónde mandar una dirección que no es una página activa (la usa la app al navegar).
+export function destinoRedireccion(path) {
+  const [, prefijo, id] = path.split("/");
+  const temporada = temporadasApagadas().find((t) => t.prefijo === prefijo);
+  const producto = temporada?.productos.find((p) => p.id === id);
+  return producto && productos.includes(producto) ? `/nuestra-pasteleria/${id}` : "/";
+}
+
+// Archivo _redirects de Cloudflare con lo mismo, para quien entra directo o desde Google.
+// 302 (temporal) y no 301: el navegador recuerda los 301 para siempre y el año que
+// viene, cuando vuelva la temporada, seguiría mandando a la gente al inicio.
+export function generarRedirects() {
+  const lineas = [];
+  for (const t of temporadasApagadas()) {
+    for (const p of t.productos.filter((p) => productos.includes(p))) {
+      lineas.push(`/${t.prefijo}/${p.id} /nuestra-pasteleria/${p.id} 302`);
+    }
+    lineas.push(`/${t.prefijo}/* / 302`);
+  }
+  return lineas.length ? lineas.join("\n") + "\n" : "";
 }
 
 function productoJsonLd(producto, seccion, canonical) {
