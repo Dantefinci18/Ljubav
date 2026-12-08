@@ -124,24 +124,29 @@ function productoJsonLd(producto, seccion, canonical) {
   };
 }
 
-// Catálogo del negocio, una sub-lista por sección. Va dentro del Bakery y no como
-// ItemList suelto: Google toma los ItemList sueltos como carrusel y marca error.
-function catalogo() {
+// Menú del negocio, una sección por cada sección del sitio. Va dentro del Bakery como
+// hasMenu: ni ItemList suelto (Google lo toma como carrusel) ni Product (Google pide
+// el marcado de producto solo en la página de cada producto, no en listados).
+function menu() {
   return {
-    "@type": "OfferCatalog",
+    "@type": "Menu",
     name: "Pastelería Ljubav",
-    itemListElement: secciones().map((seccion) => ({
-      "@type": "OfferCatalog",
+    hasMenuSection: secciones().map((seccion) => ({
+      "@type": "MenuSection",
       "@id": `${SITIO}/#${seccion.id}`,
       name: seccion.nombre,
       description: seccion.resumen,
-      itemListElement: seccion.productos.map((producto) => ({
-        "@type": "Offer",
-        price: producto._precio,
-        priceCurrency: "ARS",
-        availability: seccion.disponibilidad,
+      hasMenuItem: seccion.productos.map((producto) => ({
+        "@type": "MenuItem",
+        name: producto.nombre,
+        image: `${SITIO}${producto.rutaImagen}`,
         url: urlCanonica(producto, seccion.prefijo),
-        itemOffered: { "@type": "Product", name: producto.nombre, image: `${SITIO}${producto.rutaImagen}` },
+        offers: {
+          "@type": "Offer",
+          price: producto._precio,
+          priceCurrency: "ARS",
+          availability: seccion.disponibilidad,
+        },
       })),
     })),
   };
@@ -155,7 +160,7 @@ export function headDeRuta(ruta) {
       canonical: ruta.canonical,
       imagen: IMAGEN_PORTADA,
       jsonLd: [
-        { ...NEGOCIO, hasOfferCatalog: catalogo() },
+        { ...NEGOCIO, hasMenu: menu() },
         {
           "@context": "https://schema.org",
           "@type": "WebPage",
