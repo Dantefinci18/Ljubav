@@ -1,39 +1,35 @@
-import { useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { productos } from "../data/productos";
 import { productosDiaDelNinio } from "../data/productosDiaDelNinio";
+import { productosNavidad } from "../data/productosNavidad";
 import '../estilos/producto.css'
 import WhatsAppButton from "../components/WhatsAppButton";
+import { aplicarHead, headDeRuta, secciones, urlCanonica } from "../seo/seo";
 
-function Producto({tag, backLink}) {
+function Producto({tag, backLink, tema}) {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const prefijo = useLocation().pathname.split("/")[1];
+  const visor = useRef(null);
 
-  const producto = [...productos, ...productosDiaDelNinio].find(
+  const producto = [...productos, ...productosDiaDelNinio, ...productosNavidad].find(
     p => p.id === id
   );
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
 
-    document.title = `${producto.nombre} · Ljubav`;
+    const seccion = secciones().find(sec => sec.prefijo === prefijo) ?? secciones().at(-1);
+    aplicarHead(headDeRuta({ producto, seccion, canonical: urlCanonica(producto, prefijo) }));
+  }, [producto, prefijo]);
 
-    const meta = document.querySelector('meta[name="description"]');
-
-    if (meta) {
-        meta.setAttribute("content", producto.metaDescripcion);
+  const volver = (e) => {
+    if (window.history.state?.idx > 0) {
+      e.preventDefault();
+      navigate(-1);
     }
-
-    return () => {
-        document.title = "Ljubav | Pastelería Artesanal en Núñez, Tortas y Regalos";
-
-        if (meta) {
-            meta.setAttribute(
-                "content",
-                "Ljubav — Pastelería artesanal de autor en Núñez. Pedidos con 48hs de anticipación y retiro en local."
-            );
-        }
-    };
-}, [producto]);
+  };
 
   const mensajeProducto = producto.tipo ? `${producto.tipo}: ${producto.nombre}\n`: `${producto.nombre}\n`;
   
@@ -46,11 +42,32 @@ function Producto({tag, backLink}) {
   );
 
   return (
-    <div className="producto-hero">
+    <div className={tema ? `producto-hero producto-hero--${tema}` : "producto-hero"}>
       <div className="producto-grid">
         <div className="producto-img-wrap">
+          <button
+            type="button"
+            className="producto-img-boton"
+            onClick={() => visor.current?.showModal()}
+            aria-label={`Ver imagen completa de ${producto.nombre}`}
+          >
             <img src={producto.rutaImagen} alt={producto.nombre} />
+            <span className="producto-img-lupa" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>
+            </span>
+          </button>
         </div>
+        <dialog
+          ref={visor}
+          className="producto-visor"
+          aria-label={`Imagen completa de ${producto.nombre}`}
+          onClick={() => visor.current?.close()}
+        >
+          <button type="button" className="producto-visor-cerrar" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <img src={producto.rutaImagen} alt={producto.nombre} />
+        </dialog>
         <div className="producto-info">
           <div className="producto-tag">
             {tag}
@@ -65,14 +82,18 @@ function Producto({tag, backLink}) {
           </div>
 
           <div className="producto-divider"/>
-            <p className="producto-desc">
+            <p className={producto.descripcionExtra ? "producto-desc texto-multilinea" : "producto-desc"}>
               {producto.descripcion}
             </p>
+            {
+              producto.descripcionExtra &&
+                <p className="producto-desc texto-multilinea">{producto.descripcionExtra}</p>
+            }
           <div className="producto-divider"></div>
             
             {
               producto.aclaracion && 
-                <div className="producto-aclaracion"><strong>IMPORTANTE:</strong> {producto.aclaracion}</div>
+                <div className={producto.descripcionExtra ? "producto-aclaracion texto-multilinea" : "producto-aclaracion"}><strong>IMPORTANTE:</strong> {producto.aclaracion}</div>
             }
 
           <div className="producto-acciones">
@@ -82,10 +103,10 @@ function Producto({tag, backLink}) {
             Encargar Ahora 
           </a>
 
-          <a href={backLink} className="btn-volver">
+          <Link to={backLink} onClick={volver} className="btn-volver">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Volver
-          </a>
+          </Link>
         </div>
       </div>
     </div>

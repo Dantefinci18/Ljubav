@@ -1,8 +1,4 @@
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Producto from "./pages/Producto";
@@ -15,7 +11,7 @@ function App(){
 
   return (
 
-    <BrowserRouter>
+    <>
       <Navbar />
 
       <Routes>
@@ -36,12 +32,17 @@ function App(){
           element={<Producto tag="ESPECIAL DÍA DEL NIÑO" backLink="/#dia-del-ninio"/>}
         />
 
+        <Route
+          path="/navidad-con-ljubav/:id"
+          element={<Producto tag="Navidad con Ljubav" backLink="/#navidad" tema="navidad"/>}
+        />
+
         <Route path="/admin" element={<Admin/>}/>
 
       </Routes>
 
       <Footer />
-    </BrowserRouter>
+    </>
 
   );
 
