@@ -1,0 +1,7 @@
+# Cloudflare Pages: la copia del sitio en *.pages.dev no se indexa.
+# La única dirección que tiene que aparecer en Google es www.ljubav.com.ar.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+/.well-known/ard.json
+  Content-Type: application/json; charset=utf-8
