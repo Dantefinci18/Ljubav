@@ -6,6 +6,7 @@
 // Sale con código 1 si encuentra errores, así se puede usar antes de mergear.
 import fs from "node:fs/promises";
 import path from "node:path";
+import { esAmbienteDePrueba, descripcionAmbiente } from "./entorno.mjs";
 
 const SITIO = "https://www.ljubav.com.ar";
 const dist = path.join(process.cwd(), "dist");
@@ -75,7 +76,8 @@ async function revisarPagina(ruta, titulos) {
   if (!prerenderizada) error(ruta, "el contenido no está en el HTML (div#root vacío): no se prerenderizó");
 
   const noindex = /noindex/i.test(robots) || /noindex/i.test(cabeceraRobots);
-  if (!remoto && noindex && process.env.NOINDEX !== "true") error(ruta, "tiene noindex: Google no la va a mostrar");
+  if (!remoto && noindex && !esAmbienteDePrueba) error(ruta, "tiene noindex: Google no la va a mostrar");
+  if (!remoto && !noindex && esAmbienteDePrueba) error(ruta, "falta noindex: este ambiente de prueba podría aparecer en Google");
 
   // Datos estructurados
   const bloques = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
@@ -114,7 +116,7 @@ async function revisarPagina(ruta, titulos) {
   return { ruta, canonical, noindex, tipos };
 }
 
-console.log(`\nRevisando ${remoto ? base : "dist/ (local)"}\n`);
+console.log(`\nRevisando ${remoto ? base : `dist/ (ambiente de ${descripcionAmbiente})`}\n`);
 
 if (!(await existe(path.join(dist, "index.html")))) {
   console.log("  ✗ No existe dist/. Corré npm run build primero.");
@@ -166,8 +168,9 @@ else {
 if (!remoto) {
   const sitemap = texto(await leer("/sitemap.xml"));
   const robots = texto(await leer("/robots.txt"));
-  if (process.env.NOINDEX === "true") {
-    ok("modo NOINDEX: sin sitemap (correcto)");
+  if (esAmbienteDePrueba) {
+    if (sitemap) error("sitemap.xml", "un ambiente de prueba no debería publicar sitemap");
+    else ok("ambiente de prueba: sin sitemap (correcto)");
   } else if (!sitemap) {
     error("sitemap.xml", "no existe");
   } else {
