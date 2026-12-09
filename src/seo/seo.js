@@ -152,14 +152,30 @@ function productoJsonLd(producto, seccion, canonical) {
     description: textoPlano(producto.descripcion),
     image: `${SITIO}${producto.rutaImagen}`,
     url: canonical,
-    brand: { "@id": ORGANIZACION_ID },
+    // En la página de producto el Bakery no está en el JSON-LD, así que un @id solo no
+    // le da nombre: Google pide brand.name escrito acá.
+    brand: { "@type": "Brand", name: "Ljubav" },
     offers: {
       "@type": "Offer",
       price: producto._precio,
       priceCurrency: "ARS",
       availability: seccion.disponibilidad,
       url: canonical,
-      seller: { "@id": ORGANIZACION_ID },
+      seller: { "@type": "Organization", "@id": ORGANIZACION_ID, name: "Ljubav" },
+      // Ljubav no hace envíos: el cliente retira o manda su propio Cabify/Uber, que para
+      // Google es retiro (no hay costo ni plazo de envío propio que declarar).
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        doesNotShip: true,
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "AR" },
+      },
+      // Pastelería hecha a pedido: no hay devoluciones. Si un producto sale mal se
+      // compensa con otro, pero eso es atención al cliente, no política de devolución.
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "AR",
+        returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+      },
     },
   };
 }
