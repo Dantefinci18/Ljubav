@@ -11,13 +11,17 @@ export const SITIO = "https://www.ljubav.com.ar";
 const ORGANIZACION_ID = `${SITIO}/#organization`;
 const IMAGEN_PORTADA = `${SITIO}/imagenes/Cabecera.webp`;
 
+// El título queda fijo todo el año: Google tarda días en actualizarlo y un título de
+// temporada quedaría desfasado. Solo la descripción cambia con la Navidad.
+const TITULO_HOME = "Ljubav | Pastelería Artesanal en Núñez, Tortas y Regalos";
+
 const HOME = NAVIDAD_ACTIVA
   ? {
-      titulo: "Ljubav | Pastelería Artesanal en Núñez · Regalos Dulces de Navidad",
+      titulo: TITULO_HOME,
       descripcion: "Pastelería artesanal en Núñez. Regalos dulces de Navidad: pan dulce, alfajores, budín de miel y cookies listos para regalar. Tortas y boxes por WhatsApp.",
     }
   : {
-      titulo: "Ljubav | Pastelería Artesanal en Núñez, Tortas y Regalos",
+      titulo: TITULO_HOME,
       descripcion: "Pastelería artesanal en Núñez. Tortas de cumpleaños, desayunos, boxes de regalo y mesas dulces para eventos. Pedidos por WhatsApp con retiro en el local.",
     };
 

@@ -7,8 +7,7 @@ Pedidos durante todo diciembre con ${horas}hs de anticipación.`
 export const ACLARACION_NAVIDAD = `
 Para retirar del 21 al 24/12, encargá hasta el sábado 19/12.
 Para retirar del 28 al 31/12, encargá hasta el sábado 26/12.
-Reservas abonando el total. También podés enviar un servicio de transporte a retirarlo (como Uber o Cabify). \
-Para reservar solicitamos el 50% de seña.`
+Reservas abonando el total. También podés enviar un servicio de transporte a retirarlo (como Uber o Cabify). `
 
 const DESCRIPCION_PAN_DULCE = `En su interior: chocolate, nueces, almendras, avellanas y cascaritas de naranja.
 Rico, húmedo, esponjoso y súper suave.
