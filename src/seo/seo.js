@@ -131,11 +131,31 @@ export function destinoRedireccion(path) {
   return producto && productos.includes(producto) ? `/nuestra-pasteleria/${id}` : "/";
 }
 
+// Direcciones del sitio viejo (/vistas_de_productos/box_ljubav.html) que Google sigue
+// rastreando. Sin redirección, Cloudflare devuelve el inicio y Google las toma como
+// copias duplicadas. Sus links relativos generaban rutas anidadas
+// (productos/productos/...), por eso se cubren varios niveles. 301 porque es permanente.
+const PRODUCTOS_SITIO_VIEJO = ["box_lingotes", "box_ljubav", "brownie", "torta_cumple", "vasca", "vasca_key_lime"];
+
+function redireccionesSitioViejo() {
+  const lineas = [];
+  for (const viejo of PRODUCTOS_SITIO_VIEJO) {
+    const destino = `/nuestra-pasteleria/${viejo.replace(/_/g, "-")}`;
+    for (const carpeta of ["", "productos/", "productos/productos/"]) {
+      for (const extension of ["", ".html"]) {
+        lineas.push(`/vistas_de_productos/${carpeta}${viejo}${extension} ${destino} 301`);
+      }
+    }
+  }
+  lineas.push("/vistas_de_productos/* / 301");
+  return lineas;
+}
+
 // Archivo _redirects de Cloudflare con lo mismo, para quien entra directo o desde Google.
 // 302 (temporal) y no 301: el navegador recuerda los 301 para siempre y el año que
 // viene, cuando vuelva la temporada, seguiría mandando a la gente al inicio.
 export function generarRedirects() {
-  const lineas = [];
+  const lineas = [...redireccionesSitioViejo()];
   for (const t of temporadasApagadas()) {
     for (const p of t.productos.filter((p) => productos.includes(p))) {
       lineas.push(`/${t.prefijo}/${p.id} /nuestra-pasteleria/${p.id} 302`);
