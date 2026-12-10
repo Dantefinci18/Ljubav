@@ -27,7 +27,7 @@ Elegí el diseño y los sabores para hacer de tu festejo un momento único. Pedi
 const DESCRIPCION_BOX_LINGOTES = `La combinación perfecta de nuestras tortas en formato lingote. \ 
 Ideal para compartir y descubrir tu favorita. Incluye 9 lingotes de 4x7cm, para 4-5 personas.`;
 
-const METADESCRIPCION_BOX_LINGOTES = `ox Lingotes con 9 porciones individuales de nuestras tortas artesanales. \ 
+const METADESCRIPCION_BOX_LINGOTES = `Box Lingotes con 9 porciones individuales de nuestras tortas artesanales. \ 
 Ideal para compartir y descubrir nuevos sabores. Disponible en Núñez. Hacé tu pedido por WhatsApp.`
 
 const DESCRIPCION_BOX_LJUBAV = "Una selección de nuestra pastelería. 16 mini brownies, 8 mini cookies y 12 alfajorcitos sableé.";
