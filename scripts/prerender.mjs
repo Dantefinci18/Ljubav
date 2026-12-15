@@ -17,6 +17,29 @@ const servidor = await import(pathToFileURL(path.join(distSsr, "entry-server.js"
 let plantilla = await fs.readFile(path.join(dist, "index.html"), "utf8");
 if (noIndexar) plantilla = plantilla.replace("</head>", `  ${metaNoIndex}\n  </head>`);
 
+// Google Tag Manager de la clienta (mide los anuncios de Google Ads). Solo en
+// producción, para que las visitas de prueba no ensucien las métricas. Es el
+// fragmento oficial: además de cargar gtm.js envía el evento "gtm.js", que es el
+// que dispara las etiquetas de "Todas las páginas".
+const GTM_ID = "GTM-WFRZVJWG";
+const gtmHead = `<!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','${GTM_ID}');</script>
+    <!-- End Google Tag Manager -->`;
+const gtmBody = `<!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->`;
+if (!noIndexar) {
+  plantilla = plantilla
+    .replace(/(<meta charset="UTF-8" \/>)/, `$1\n    ${gtmHead}`)
+    .replace(/(<body>)/, `$1\n    ${gtmBody}`);
+  if (!plantilla.includes(GTM_ID + "');")) throw new Error("No se pudo insertar Google Tag Manager en la plantilla");
+}
+
 if (!plantilla.includes("<!--app-html-->") || !/<!--seo:inicio-->[\s\S]*<!--seo:fin-->/.test(plantilla)) {
   throw new Error("index.html no tiene las marcas <!--app-html--> y <!--seo:inicio-->/<!--seo:fin-->");
 }
